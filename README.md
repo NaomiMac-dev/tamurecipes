@@ -1,12 +1,30 @@
-# React + Vite
+# TamuRecipes: Kenyan-Inspired Recipe Finder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Overview
+TamuRecipes helps users discover recipes by dish name with a focus on Kenyan-inspired meals and locally available ingredients. Data is fetched from TheMealDB.
 
-Currently, two official plugins are available:
+## Features
+- Search by dish name
+- Recipe list: image, title, category, cuisine
+- Recipe details: ingredients, instructions, YouTube video, source link
+- Mobile-first UI with Tailwind CSS
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stretch Goals
+- Favorites (localStorage)
+- Shopping List with quantities and print
+- Browse by Categories
+- Dark Mode
 
-## Expanding the ESLint configuration
+## Tech Stack
+React (Vite), Tailwind CSS, TheMealDB API, GitHub, Vercel or Netlify
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## API Examples
+Search by name:  
+`https://www.themealdb.com/api/json/v1/1/search.php?s=Arrabiata`  
+Lookup by id:  
+`https://www.themealdb.com/api/json/v1/1/lookup.php?i=52772`
+
+## Getting Started
+```bash
+npm install
+npm run dev
