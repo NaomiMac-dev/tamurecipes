@@ -5,21 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TamuRecipes</title>
   <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
    <!-- Header Section -->
-   <header>
-    <div class="logo">
-       <!-- Placeholder for logo image -->
-       <img src="path-to-logo.png" alt="App Logo" />
+   <header class="site-header">
+    <div class="logo-container">
+      <img src="your-logo.png" alt="Recipe Logo" class="logo">
+      <h1 class="tagline">Explore Kenyan Recipes in the comfort of your Kitchen!</h1>
     </div>
-    <p class="tagline">Discover Kenyan dishes from the Comfort of your Kitchen!</p>
   </header>
+  
 
   <!-- Hero / Search Section -->
+  <main class="content">
   <section class="hero">
-    <h1>What's Coooking Today!</h1>
+    <h1>What's Cooking Today!</h1>
     <form class="search-bar">
       <input type="text" placeholder="Search recipes...">
       <button type="submit">Search</button>
@@ -32,17 +34,30 @@
     <button>Discover Recipes</button>
   </section>
 
-  <!-- Recipe Cards Section -->
-  <section class="recipes">
-    <h2>Featured Recipes!</h2>
-    <div class="recipe-grid">
-      <div class="recipe-card">Meal 1</div>
-      <div class="recipe-card">Meal 2</div>
-      <div class="recipe-card">Meal 3</div>
-      <div class="recipe-card">Meal 4</div>
+  <!-- featured Meals Cards Section -->
+  <section class="meals-section">
+    <h2>Featured Meals!</h2>
+    <div class="meal-cards">
+      <div class="meal-card">
+        <img src="meal1.jpg" alt="Meal 1">
+        <p>Meal 1</p>
+      </div>
+      <div class="meal-card">
+        <img src="meal2.jpg" alt="Meal 2">
+        <p>Meal 2</p>
+      </div>
+      <div class="meal-card">
+        <img src="meal3.jpg" alt="Meal 3">
+        <p>Meal 3</p>
+      </div>
+      <div class="meal-card">
+        <img src="meal4.jpg" alt="Meal 4">
+        <p>Meal 4</p>
+      </div>
     </div>
   </section>
-
+  
+  </main>
   <!-- Footer -->
   <footer>
     <p>© 2025 TamuRecipes. All rights reserved.</p>
