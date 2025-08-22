@@ -11,14 +11,14 @@
 
       <!-- Navigation -->
   <nav class="navbar">
-    <a href="index.html" class="home-btn">Back</a>
+    <a href="index0.html" class="home-btn">Back</a>
     <h1 class="page-title">RECIPES</h1>
   </nav>
 
   <!-- Header Section -->
   <header class="site-header">
     <div class="logo-container">
-      <a href="index.html"><img src="images/Tamu_Recipes_NoBlack.png" alt="Recipe Logo" class="logo"></a>
+      <a href="index0.html"><img src="images/Tamu_Recipes_NoBlack.png" alt="Recipe Logo" class="logo"></a>
       <h1 class="tagline">Explore Kenyan Recipes in the comfort of your Kitchen!</h1>
     </div>
   </header>
@@ -27,7 +27,8 @@
 
     <!-- Search Bar -->
     <form class="search-bar">
-      <input type="text" placeholder="Search Dish">
+      <input type="text" id="searchBar" placeholder="Search meals...">
+      <p id="noResults" style="display: none; color: red;">Dish not available :) </p>
       <button type="submit">Search</button>
     </form>
 
@@ -57,49 +58,49 @@
       <img src="images/chapati and stew.webp" alt="Meal 1">
       <h3>Chapati and Stew</h3>
       <p>Delicious Kenyan Stew with white Chapati.</p>
-      <button class="view-btn">View Recipe</button>
+      <a href="meal0.html" class="view-btn">View Recipe</a>
     </div>
     <div class="meal-card">
       <img src="images/Grilled chicken.webp" alt="Meal 2">
       <h3>Grilled Chicken</h3>
       <p>Grilled chicken served with vegetables.</p>
-      <button class="view-btn">View Recipe</button>
+      <a href="meal1.html" class="view-btn">View Recipe</a>
     </div>
     <div class="meal-card">
       <img src="images/hearty-beef-stew-with-potatoes-carrots_1123377-192.avif" alt="Meal 3">
       <h3>Beef Stew</h3>
       <p>A hearty beef stew with potatoes and carrots.</p>
-      <button class="view-btn">View Recipe</button>
+      <a href="meal2.html" class="view-btn">View Recipe</a>
     </div>
     <div class="meal-card">
       <img src="images/kachumbari salad.webp" alt="Meal 4">
       <h3>Kachumbari Salad</h3>
       <p>Fresh garden salad for A side plate</p>
-      <button class="view-btn">View Recipe</button>
+      <a href="meal3.html" class="view-btn">View Recipe</a>
     </div>
     <div class="meal-card hidden">
       <img src="images/pancakes.jpeg" alt="Meal 5">
       <h3>Pancakes</h3>
       <p>Soft Pancakes perfect for mornings.</p>
-      <button class="view-btn">View Recipe</button>
+      <a href="meal4.html" class="view-btn">View Recipe</a>
     </div>
     <div class="meal-card hidden">
       <img src="images/Stew with peas 3 s.jpg" alt="Meal 6">
       <h3>Peas Stew</h3>
       <p>Peas stew with some red meat.</p>
-      <button class="view-btn">View Recipe</button>
+      <a href="meal5.html" class="view-btn">View Recipe</a>
     </div>
     <div class="meal-card hidden">
       <img src="images/fish stew.jpeg" alt="Meal 7">
       <h3>Fish Stew</h3>
       <p>Fish stew that can be eaten with ugali or rice.</p>
-      <button class="view-btn">View Recipe</button>
+      <a href="meal6.html" class="view-btn">View Recipe</a>
     </div>
     <div class="meal-card hidden">
       <img src="images/Chicken Pilau.jpeg" alt="Meal 8">
       <h3>Chicken Pilau</h3>
       <p>Rice and chicken combination and pilau spices.</p>
-      <button class="view-btn">View Recipe</button>
+      <a href="meal7.html" class="view-btn">View Recipe</a>
     </div>
   </section>
 
@@ -118,6 +119,57 @@
       loadMoreBtn.style.display = 'none'; // Hide button after showing
     });
   </script>
+
+<script>
+  const searchBar = document.getElementById("searchBar");
+  const cards = document.querySelectorAll(".meal-card"); 
+  const noResults = document.getElementById("noResults");
+
+  searchBar.addEventListener("input", function () {
+    const query = searchBar.value.toLowerCase().trim();
+    let matches = 0;
+
+    cards.forEach(card => {
+      const title = card.querySelector("p").textContent.toLowerCase(); 
+      if (title.includes(query)) {
+        card.style.display = "block";
+        matches++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    // Show/hide "not available" message
+    noResults.style.display = matches === 0 ? "block" : "none";
+  });
+</script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchQuery = urlParams.get("search");
+  
+    if (searchQuery) {
+      const meals = document.querySelectorAll(".meal-card");
+      let found = false;
+  
+      meals.forEach(meal => {
+        const mealName = meal.querySelector("h3").innerText.toLowerCase();
+        if (mealName.includes(searchQuery.toLowerCase())) {
+          meal.style.display = "block";
+          found = true;
+        } else {
+          meal.style.display = "none";
+        }
+      });
+  
+      if (!found) {
+        document.body.insertAdjacentHTML("beforeend", `<p>No meal found for "${searchQuery}"</p>`);
+      }
+    }
+  });
+  </script>
+  
 
   <!-- Footer -->
   <footer>

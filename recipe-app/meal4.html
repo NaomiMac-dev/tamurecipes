@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapati and Stew - TamuRecipes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo-container">
+      <a href="index.html"><img src="images/Tamu_Recipes_NoBlack.png" alt="Recipe Logo" class="logo"></a>
+      <h1 class="tagline">Explore Kenyan Recipes in the comfort of your Kitchen!</h1>
+    </div>
+  </header>
+
+  <main class="recipe-content">
+    <img src="images/chapati and stew.webp" alt="Chapati and Stew" class="recipe-img">
+    
+    <h1>Chapati and Stew</h1>
+    <p class="description">Delicious Kenyan Stew with white Chapati.</p>
+    <p><strong>Meal Type:</strong> Dinner / Lunch</p>
+    <p><strong>Best served with:</strong> Salad or vegetables on the side.</p>
+
+    <!-- Ingredients Button -->
+    <button id="ingredientsBtn" class="btn">View Ingredients</button>
+
+    <!-- Modal -->
+    <div id="ingredientsModal" class="modal">
+      <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Ingredients</h2>
+        <ul>
+          <li>4 Chapatis</li>
+          <li>500g beef/chicken stew</li>
+          <li>2 onions</li>
+          <li>2 tomatoes</li>
+          <li>Cooking oil, salt, spices</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <h2>Instructions</h2>
+    <ol>
+      <li>Prepare chapatis and keep them warm.</li>
+      <li>Cook onions until golden brown.</li>
+      <li>Add tomatoes, stew meat, and spices. Simmer until tender.</li>
+      <li>Serve hot with chapatis and a side salad.</li>
+    </ol>
+
+    <a href="index1.html" class="btn back-btn">⬅ Back to Recipes</a>
+  </main>
+
+  <footer>
+    <p>© 2025 TamuRecipes. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Modal script
+    const modal = document.getElementById("ingredientsModal");
+    const btn = document.getElementById("ingredientsBtn");
+    const span = document.getElementsByClassName("close")[0];
+
+    btn.onclick = function() {
+      modal.style.display = "block";
+    }
+    span.onclick = function() {
+      modal.style.display = "none";
+    }
+    window.onclick = function(event) {
+      if (event.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>

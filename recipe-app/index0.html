@@ -23,8 +23,9 @@
   <section class="hero">
     <h1>What's Cooking Today!</h1>
     <form class="search-bar">
-      <input type="text" placeholder="Search recipes...">
-      <button type="submit">Search</button>
+      <input type="text" id="searchBar" placeholder="Search meals...">
+      <p id="noResults" style="display: none; color: red;">Dish not available :) </p>
+      <button onclick="searchMeal()">Search</button>
     </form>
   </section>
 
@@ -63,5 +64,17 @@
     <p>© 2025 TamuRecipes. All rights reserved.</p>
   </footer>
 
+  <script>
+    function searchMeal() {
+      const query = document.getElementById("searchInput").value.trim();
+      if (query) {
+        // redirect to index2 with search term
+        window.location.href = `index2.html?search=${encodeURIComponent(query)}`;
+      } else {
+        alert("Please enter a meal name");
+      }
+    }
+    </script>
+  
 </body>
 </html>
