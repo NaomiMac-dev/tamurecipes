@@ -99,13 +99,16 @@ button:hover, .btn:hover {
 
 /* ===== Footer ===== */
 footer {
+  width:100%;
+  position: relative;
   text-align: center;
-  padding: 1.5rem;
+  padding: 20px 0;
   background: linear-gradient(90deg, #3b2f2f, #a97455); /* dark to warm brown */;
   color: #fff;
   border-top-left-radius: 2rem;
   border-top-right-radius: 2rem;
   margin-top: 8rem;
+  bottom: 0;
 }
 
 /* Main content wrapper */
@@ -246,7 +249,7 @@ footer {
 }
 
 .logo {
-  max-width: 120px; /* adjust size */
+  max-width: 250px; /* adjust size */
   height: auto;
 }
 
@@ -256,4 +259,162 @@ footer {
   font-weight: 500;
   color: #fcf8f8;
   margin: 0;
+}
+/* Screen Number 2 */
+
+/* Navbar */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #3b2f2f, #a97455);
+  color: #fff;
+} 
+.navbar .home-btn {
+  text-decoration: none;
+  color: white;
+  font-size: 1rem;
+  background: #a97455;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.navbar .home-btn:hover {
+  background: #3b2f2f;
+}
+
+/* Filters Section */
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #3b2f2f;
+}
+
+.filters select {
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: 2px solid #ddd;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.filters select:hover,
+.filters select:focus {
+  border-color: #a97455;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Meal Grid */
+.meal-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cards per row on desktop */
+  gap: 20px;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .meal-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 per row on mobile */
+  }
+}
+
+.meal-card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* pushes button down */
+  padding: 15px;
+  height: auto; /* let it expand */
+  min-height: 350px; /* ensures they aren’t too tiny */
+}
+.meal-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* keeps images neat */
+  border-radius: 8px;
+}
+.meal-card .content {
+  flex: 1; /* makes text area expand */
+  margin: 10px 0;
+}
+.meal-card button {
+  margin-top: auto; /* always stays at bottom */
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Force specific layout */
+@media (min-width: 1024px) {
+  .meal-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (max-width: 768px) {
+  .meal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* Load More */
+.btn-container {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+#loadMoreBtn {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  background: #3b2f2f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#loadMoreBtn:hover {
+  background: #a97455;
+}
+
+/* Hidden Cards */
+.hidden {
+  display: none;
+}
+
+/* Responsive */
+@media (min-width: 1024px) {
+  .meal-container {
+    grid-template-columns: repeat(4, 1fr); /* 4 cards on desktop */
+  }
+}
+
+@media (max-width: 768px) {
+  .meal-container {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards on mobile */
+  }
+}
+.meal-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* ensures all cards stretch nicely */
 }
